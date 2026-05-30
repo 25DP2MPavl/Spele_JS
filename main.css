@@ -2,13 +2,11 @@ body{
     margin:0;
     overflow:hidden;
     font-family:Arial;
-    background-image:url("background.jpg");
-    background-size:cover;
-    background-position:center;
+    background-image:url("white_house.png");
+    background-size:104%;
     color:white;
 }
 
-/* ТЕКСТ ОЧКОВ */
 #scoreText{
     position:absolute;
     top:20px;
@@ -19,23 +17,26 @@ body{
     text-shadow:0 0 10px black;
 }
 
-/* КНОПКА */
 #clickBtn{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%, -50%);
-    width:220px;
-    height:220px;
-    border:none;
-    background:none;
-    cursor:pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
 }
 
 #clickBtn img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
     transition:0.1s;
 }
 
@@ -43,39 +44,56 @@ body{
     transform:scale(0.95);
 }
 
-/* КНОПКА МАГАЗИНА */
 #shopButton{
-    position:absolute;
-    bottom:20px;
-    right:20px;
-    padding:12px 20px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    /* background: none; */
+    transform: translateX(-50%);
+    /* padding: 12px 20px; */
+    /* font-size: 20px; */
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
 }
 
-/* МАГАЗИН */
+#shopButton img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 #shop{
-    position:absolute;
-    top:0;
-    right:-320px;
-    width:300px;
-    height:100%;
-    background:rgba(0,0,0,0.85);
-    transition:0.3s;
-    padding:20px;
-    box-sizing:border-box;
+    position: absolute;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    height: 100%;
+    background: #111;
+    transition: 0.3s;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 #shop.open{
     right:0;
 }
 
+#closeShop{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:35px;
+    height:35px;
+    cursor:pointer;
+}
+
 .shopItem{
     margin-top:20px;
     padding:15px;
-    background:rgba(255,255,255,0.1);
+    background:#222;
     border-radius:10px;
 }
 

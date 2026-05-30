@@ -1,51 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="main. css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker</title>
 
-<title>Clicker</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 
 <body>
 
-<!-- ОЧКИ -->
-<div id="scoreText">
-    Score: 0
-</div>
-
-<!-- КНОПКА -->
-<button id="clickBtn">
-    <img src="button.png">
-</button>
-
-<!-- КНОПКА МАГАЗИНА -->
-<button id="shopButton">
-    Shop
-</button>
-
-<!-- МАГАЗИН -->
-<div id="shop">
-
-    <h1>Shop</h1>
-
-    <div class="shopItem">
-
-        <h3>Bonus +1</h3>
-
-        <p>
-            Cost:
-            <span id="upgradeCost">50</span>
-        </p>
-
-        <button id="buyUpgrade">
-            Buy
-        </button>
-
+    <!-- ОЧКИ -->
+    <div id="scoreText">
+        Score: 0
     </div>
 
-</div>
+    <!-- КНОПКА -->
+    <button id="clickBtn">
+        <img src="cat1.jpg" alt="Cat">
+    </button>
+
+    <!-- КНОПКА МАГАЗИНА -->
+    <button id="shopButton">
+        <img src="bars-solid.png" alt="Menu">
+    </button>
+
+    <!-- МАГАЗИН -->
+    <div id="shop">
+
+        <button id="closeShop">✕</button>
+
+        <h1>Shop</h1>
+
+        <div class="shopItem">
+
+            <h3>
+                Bonus +<span id="bonusText">10</span>
+            </h3>
+
+            <p>
+                Cost:
+                <span id="upgradeCost">10</span>
+            </p>
+
+            <button id="buyUpgrade">
+                Buy
+            </button>
+
+        </div>
+
+    </div>
 
 <script>
 
@@ -56,59 +60,65 @@ const clickBtn = document.getElementById("clickBtn");
 
 const shop = document.getElementById("shop");
 const shopButton = document.getElementById("shopButton");
+const closeShop = document.getElementById("closeShop");
 
 const buyUpgrade = document.getElementById("buyUpgrade");
 
 const upgradeCostText = document.getElementById("upgradeCost");
+const bonusText = document.getElementById("bonusText");
 
 const buttonImage = document.querySelector("#clickBtn img");
 
 /* ПЕРЕМЕННЫЕ */
 let score = 0;
-
 let bonus = 1;
-
-let upgradeCost = 50;
+let upgradeCost = 10;
 
 /* КОГДА МЕНЯТЬ КАРТИНКУ */
-const changeAt = 500;
+const changeAt = 50;
+const changeAt2 = 100;
 
-/* НОВАЯ ГИФКА */
-const newGif = "newgif.gif";
+/* НОВАЯ КАРТИНКА */
+const newCat = "cat2.jpg";
+const newCat2 = "cat3.jpg";
+
+/* ОБНОВЛЕНИЕ ТЕКСТА */
+bonusText.innerText = bonus;
+upgradeCostText.innerText = upgradeCost;
 
 /* КЛИК */
 clickBtn.onclick = function(){
-
     score += bonus;
-
     scoreText.innerText = "Score: " + score;
-
-    /* СМЕНА КАРТИНКИ НА ГИФКУ */
     if(score >= changeAt){
+        buttonImage.src = newCat;
+    }
 
-        buttonImage.src = newGif;
+    if(score >= changeAt2){
+        buttonImage.src = newCat2;
     }
 }
 
-/* ОТКРЫТЬ / ЗАКРЫТЬ МАГАЗИН */
+/* ОТКРЫТЬ МАГАЗИН */
 shopButton.onclick = function(){
+    shop.classList.add("open");
+}
 
-    shop.classList.toggle("open");
+/* ЗАКРЫТЬ МАГАЗИН */
+closeShop.onclick = function(){
+    shop.classList.remove("open");
 }
 
 /* ПОКУПКА БОНУСА */
 buyUpgrade.onclick = function(){
 
     if(score >= upgradeCost){
-
         score -= upgradeCost;
-
-        bonus += 1;
-
+        bonus += 10;
         upgradeCost += 50;
 
         scoreText.innerText = "Score: " + score;
-
+        bonusText.innerText = bonus;
         upgradeCostText.innerText = upgradeCost;
     }
 }
