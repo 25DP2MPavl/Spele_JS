@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="main. css">
+
+<title>Clicker</title>
+</head>
+
+<body>
+
+<!-- ОЧКИ -->
+<div id="scoreText">
+    Score: 0
+</div>
+
+<!-- КНОПКА -->
+<button id="clickBtn">
+    <img src="button.png">
+</button>
+
+<!-- КНОПКА МАГАЗИНА -->
+<button id="shopButton">
+    Shop
+</button>
+
+<!-- МАГАЗИН -->
+<div id="shop">
+
+    <h1>Shop</h1>
+
+    <div class="shopItem">
+
+        <h3>Bonus +1</h3>
+
+        <p>
+            Cost:
+            <span id="upgradeCost">50</span>
+        </p>
+
+        <button id="buyUpgrade">
+            Buy
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ЭЛЕМЕНТЫ */
+const scoreText = document.getElementById("scoreText");
+
+const clickBtn = document.getElementById("clickBtn");
+
+const shop = document.getElementById("shop");
+const shopButton = document.getElementById("shopButton");
+
+const buyUpgrade = document.getElementById("buyUpgrade");
+
+const upgradeCostText = document.getElementById("upgradeCost");
+
+const buttonImage = document.querySelector("#clickBtn img");
+
+/* ПЕРЕМЕННЫЕ */
+let score = 0;
+
+let bonus = 1;
+
+let upgradeCost = 50;
+
+/* КОГДА МЕНЯТЬ КАРТИНКУ */
+const changeAt = 500;
+
+/* НОВАЯ ГИФКА */
+const newGif = "newgif.gif";
+
+/* КЛИК */
+clickBtn.onclick = function(){
+
+    score += bonus;
+
+    scoreText.innerText = "Score: " + score;
+
+    /* СМЕНА КАРТИНКИ НА ГИФКУ */
+    if(score >= changeAt){
+
+        buttonImage.src = newGif;
+    }
+}
+
+/* ОТКРЫТЬ / ЗАКРЫТЬ МАГАЗИН */
+shopButton.onclick = function(){
+
+    shop.classList.toggle("open");
+}
+
+/* ПОКУПКА БОНУСА */
+buyUpgrade.onclick = function(){
+
+    if(score >= upgradeCost){
+
+        score -= upgradeCost;
+
+        bonus += 1;
+
+        upgradeCost += 50;
+
+        scoreText.innerText = "Score: " + score;
+
+        upgradeCostText.innerText = upgradeCost;
+    }
+}
+
+</script>
+
+</body>
+</html>
