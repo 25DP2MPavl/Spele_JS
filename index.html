@@ -10,50 +10,76 @@
 
 <body>
 
-    <!-- ОЧКИ -->
+    <!-- score text -->
     <div id="scoreText">
         Score: 0
     </div>
 
-    <!-- КНОПКА -->
+    <!-- clicker -->
     <button id="clickBtn">
         <img src="cat1.jpg" alt="Cat">
     </button>
 
-    <!-- КНОПКА МАГАЗИНА -->
+    <!-- bars -->
     <button id="shopButton">
         <img src="bars-solid.png" alt="Menu">
     </button>
 
-    <!-- МАГАЗИН -->
+    <!-- shop -->
     <div id="shop">
 
         <button id="closeShop">✕</button>
 
+        <h2>Time Spent:<div id="timer">0</span></div></h2>
+        
         <h1>Shop</h1>
 
+        <!-- Bonus upgrade -->
         <div class="shopItem">
 
-            <h3>
-                Bonus +<span id="bonusText">10</span>
-            </h3>
+            <h3>Bonus +<span id="bonusText">1</span></h3>
 
-            <p>
-                Cost:
-                <span id="upgradeCost">10</span>
-            </p>
+            <p>Next upgrade cost: <span id="upgradeCost">10</span></p>
 
-            <button id="buyUpgrade">
-                Buy
-            </button>
-
+            <button id="buyUpgrade">Buy</button>
         </div>
 
+        <!-- Multiplier upgrade -->
+        <div class="shopItem">
+
+            <h3>Multiplier ×<span id="multiplierText">1</span></h3>
+
+            <p>Next multiplier cost: <span id="multiplierCost">1000</span></p>
+
+            <button id="buyMultiplier">Buy</button>
+        </div>
+
+        <!-- Prestiges -->
+        <div class="shopItem">
+
+            <h3>Prestige: <span id="prestigeText">0</span></h3>
+
+            <p>Next prestige cost: <span id="prestigeCost">10000</span></p>
+
+            <button id="buyPrestige">Prestige</button>
+        </div>
     </div>
 
 <script>
 
-/* ЭЛЕМЕНТЫ */
+
+// timer
+
+const timerText = document.getElementById("timer");
+
+let seconds = 0;
+
+setInterval(function(){
+    seconds++;
+    timerText.innerText = seconds;
+}, 1000);
+
+// elements
 const scoreText = document.getElementById("scoreText");
 
 const clickBtn = document.getElementById("clickBtn");
@@ -63,65 +89,160 @@ const shopButton = document.getElementById("shopButton");
 const closeShop = document.getElementById("closeShop");
 
 const buyUpgrade = document.getElementById("buyUpgrade");
+const buyMultiplier = document.getElementById("buyMultiplier");
 
 const upgradeCostText = document.getElementById("upgradeCost");
+const multiplierCostText = document.getElementById("multiplierCost");
+
 const bonusText = document.getElementById("bonusText");
+const multiplierText = document.getElementById("multiplierText");
 
 const buttonImage = document.querySelector("#clickBtn img");
 
-/* ПЕРЕМЕННЫЕ */
-let score = 0;
-let bonus = 1;
-let upgradeCost = 10;
+const buyPrestige = document.getElementById("buyPrestige");
 
-/* КОГДА МЕНЯТЬ КАРТИНКУ */
+const prestigeText = document.getElementById("prestigeText");
+const prestigeCostText = document.getElementById("prestigeCost");
+
+// vars
+let score = 0;
+
+let bonus = 1;
+let multiplierBonus = 1;
+
+let upgradeCost = 10;
+let multiplierCost = 1000;
+
+let prestige = 0;
+let prestigeCost = 10000;
+
+// button image changes
 const changeAt = 50;
 const changeAt2 = 100;
+const changeAt3 = 1000;
 
-/* НОВАЯ КАРТИНКА */
+// button images
 const newCat = "cat2.jpg";
 const newCat2 = "cat3.jpg";
+const newCat3 = "lightning-cat.gif";
 
-/* ОБНОВЛЕНИЕ ТЕКСТА */
+// update texts
 bonusText.innerText = bonus;
+multiplierText.innerText = multiplierBonus;
+
 upgradeCostText.innerText = upgradeCost;
+multiplierCostText.innerText = multiplierCost;
 
-/* КЛИК */
+prestigeText.innerText = prestige;
+prestigeCostText.innerText = prestigeCost;
+
+// click
 clickBtn.onclick = function(){
-    score += bonus;
+
+    score += bonus * multiplierBonus;
+
     scoreText.innerText = "Score: " + score;
-    if(score >= changeAt){
-        buttonImage.src = newCat;
-    }
 
-    if(score >= changeAt2){
+    if(score >= changeAt3){
+
+        buttonImage.src = newCat3;
+
+    }else if(score >= changeAt2){
+
         buttonImage.src = newCat2;
+
+    }else if(score >= changeAt){
+
+        buttonImage.src = newCat;
+
     }
-}
 
-/* ОТКРЫТЬ МАГАЗИН */
+};
+
+// open shop
 shopButton.onclick = function(){
+
     shop.classList.add("open");
-}
 
-/* ЗАКРЫТЬ МАГАЗИН */
+};
+
+// close shop
 closeShop.onclick = function(){
-    shop.classList.remove("open");
-}
 
-/* ПОКУПКА БОНУСА */
+    shop.classList.remove("open");
+
+};
+
+// bonus upgrade
 buyUpgrade.onclick = function(){
 
     if(score >= upgradeCost){
+
         score -= upgradeCost;
-        bonus += 10;
+
+        bonus += 2;
+
         upgradeCost += 50;
 
         scoreText.innerText = "Score: " + score;
+
         bonusText.innerText = bonus;
         upgradeCostText.innerText = upgradeCost;
+
     }
-}
+};
+
+// multiplier upgrade
+buyMultiplier.onclick = function(){
+
+    if(score >= multiplierCost){
+
+        score -= multiplierCost;
+
+        multiplierBonus *= 10;
+
+        multiplierCost *= 2;
+
+        scoreText.innerText = "Score: " + score;
+
+        multiplierText.innerText = multiplierBonus;
+        multiplierCostText.innerText = multiplierCost;
+
+    }
+};
+
+// prestige system
+buyPrestige.onclick = function(){
+
+    if(score >= prestigeCost){
+
+        prestige++;
+
+        score = 0;
+
+        bonus = 1;
+        multiplierBonus = 1;
+
+        upgradeCost = 10;
+        multiplierCost = 1000;
+
+        prestigeCost *= 2;
+
+        buttonImage.src = "cat1.jpg";
+
+        scoreText.innerText = "Score: " + score;
+
+        bonusText.innerText = bonus;
+        multiplierText.innerText = multiplierBonus;
+
+        upgradeCostText.innerText = upgradeCost;
+        multiplierCostText.innerText = multiplierCost;
+
+        prestigeText.innerText = prestige;
+        prestigeCostText.innerText = prestigeCost;
+
+    }
+};
 
 </script>
 
